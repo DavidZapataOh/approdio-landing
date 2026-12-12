@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Approdio · Guayaba · modo claro cálido. Sin #000 ni #FFF puros. */
+@theme {
+  --color-guayaba: oklch(65.8% 0.195 13.3);
+  --color-guayaba-700: oklch(54.4% 0.182 13.9);
+  --color-guayaba-100: oklch(93.8% 0.029 7.1);
+  --color-vino: oklch(22.2% 0.042 3.3);
+  --color-vino-700: oklch(37.8% 0.055 0.9);
+  --color-vino-500: oklch(54.3% 0.044 2.6);
+  --color-hueso: oklch(97.5% 0.010 72.7);
+  --color-arena: oklch(93.9% 0.019 72.6);
+  --color-arena-300: oklch(88.7% 0.028 70.9);
+  --color-mostaza: oklch(80.6% 0.147 79.0);
+  --color-exito: oklch(52.2% 0.094 160.4);
+  --color-error: oklch(50.0% 0.182 29.5);
+  --color-info: oklch(49.3% 0.089 244.2);
+
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-card: 28px;
+  --shadow-e1: 0 1px 2px oklch(22.2% 0.042 3.3 / 0.06), 0 1px 1px oklch(22.2% 0.042 3.3 / 0.04);
+  --shadow-e2: 0 8px 24px -8px oklch(22.2% 0.042 3.3 / 0.18);
+  --shadow-e3: 0 18px 40px -12px oklch(22.2% 0.042 3.3 / 0.28);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--color-hueso);
+  /* grano de papel riso, liviano y en mosaico */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.07 0 0 0 0 0.1 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color: var(--color-vino);
+  caret-color: var(--color-guayaba-700);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-guayaba-100); color: var(--color-vino); }
+:focus-visible { outline: 2px solid var(--color-guayaba-700); outline-offset: 3px; border-radius: 6px; }
+html { scrollbar-color: var(--color-arena-300) var(--color-hueso); }
+a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.display { font-weight: 300; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+.tenue { color: var(--color-vino-500); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hairline { border-color: color-mix(in oklch, var(--color-vino) 13%, transparent); }
+
+/* El momento con autor: el punto de aviso que late */
+@keyframes aviso-ping { 0% { transform: scale(1); opacity: .55; } 70%,100% { transform: scale(2.6); opacity: 0; } }
+@keyframes aviso-beat { 0%,100% { transform: scale(1); } 18% { transform: scale(1.35); } 36% { transform: scale(1); } }
+.aviso { position: relative; display: inline-block; width: 10px; height: 10px; border-radius: 9999px; background: var(--color-guayaba); flex: none; }
+.aviso::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-guayaba); animation: aviso-ping 2.4s var(--ease-out-expo) infinite; }
+.aviso.beat { animation: aviso-beat 2.4s var(--ease-out-expo) infinite; }
+
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-slow { animation: float-y 7s ease-in-out infinite; }
+.float-slower { animation: float-y 9s ease-in-out infinite; animation-delay: -3s; }
+
+.hero-art { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%); mask-image: linear-gradient(to bottom, transparent 0%, black 22%); }
+
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aviso::after, .aviso.beat, .float-slow, .float-slower { animation: none; }
+  *, *::before, *::after { transition-duration: 120ms !important; }
+}
